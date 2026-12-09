@@ -10,3 +10,7 @@ variable "private_subnet_3a_cidr" {}
 variable "private_subnet_4b_cidr" {}
 variable "private_subnet_5a_cidr" {}
 variable "private_subnet_6b_cidr" {}
+variable "db_username" {}
+variable "db_password" {}
+variable "certificate_domain_name" {}
+variable "additional_certificate_domain_name" {}
