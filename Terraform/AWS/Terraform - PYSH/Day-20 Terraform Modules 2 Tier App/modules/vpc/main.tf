@@ -1,4 +1,4 @@
-resource "aws_vpc" "2tier" {
+resource "aws_vpc" "2tier_vpc" {
   cidr_block           = var.vpc_cidr
   instance_tenancy     = "default"
   enable_dns_support   = true
