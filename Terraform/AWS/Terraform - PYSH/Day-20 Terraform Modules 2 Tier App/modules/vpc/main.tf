@@ -23,3 +23,17 @@ resource "aws_internet_gateway" "gw" {
 data "aws_availability_zones" "available" {
   state = "available"
 }
+
+
+# Create Public Subnet 1a
+resource "aws_subnet" "public_subnet_1a" {
+  vpc_id                  = aws_vpc.app_vpc.id
+  cidr_block              = var.public_subnet_1a_cidr
+  availability_zone       = data.aws_availability_zones.available.names[0]
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "${var.project_name}-public-subnet-1a"
+  }
+}
+
