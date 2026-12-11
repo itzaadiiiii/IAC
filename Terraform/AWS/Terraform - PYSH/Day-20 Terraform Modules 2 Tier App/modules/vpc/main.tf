@@ -70,3 +70,26 @@ resource "aws_subnet" "private_subnet_2" {
     Name = "${var.project_name}-private-subnet-4b"
   }
 }
+
+# Create Private Subnet 5a
+resource "aws_subnet" "private_subnet_3" {
+  vpc_id            = aws_vpc.app_vpc.id
+  cidr_block        = var.private_subnet_5a_cidr
+  availability_zone = data.aws_availability_zones.available.names[0]
+
+  tags = {
+    Name = "${var.project_name}-private-subnet-5a"
+  }
+}
+
+# Create Private Subnet 6b
+resource "aws_subnet" "private_subnet_4" {
+  vpc_id            = aws_vpc.app_vpc.id
+  cidr_block        = var.private_subnet_6b_cidr
+  availability_zone = data.aws_availability_zones.available.names[1]
+
+  tags = {
+    Name = "${var.project_name}-private-subnet-6b"
+  }
+}
+
