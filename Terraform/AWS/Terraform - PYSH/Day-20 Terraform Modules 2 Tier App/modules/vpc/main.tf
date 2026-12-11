@@ -37,3 +37,14 @@ resource "aws_subnet" "public_subnet_1a" {
   }
 }
 
+# Create Public Subnet 2b
+resource "aws_subnet" "public_subnet_2b" {
+  vpc_id                  = aws_vpc.app_vpc.id
+  cidr_block              = var.public_subnet_2b_cidr
+  availability_zone       = data.aws_availability_zones.available.names[1]
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "${var.project_name}-public-subnet-2b"
+  }
+}
