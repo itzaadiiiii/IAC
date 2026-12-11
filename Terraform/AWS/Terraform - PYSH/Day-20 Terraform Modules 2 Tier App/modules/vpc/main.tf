@@ -108,3 +108,10 @@ resource "aws_route_table_association" "public_rt_assoc_1a" {
   subnet_id      = aws_subnet.public_subnet_1a.id
   route_table_id = aws_route_table.public_rt.id
 }
+
+
+# create Route Table Association for Public Subnet 2b
+resource "aws_route_table_association" "public_rt_assoc_2b" {
+  subnet_id      = aws_subnet.public_subnet_2b.id
+  route_table_id = aws_route_table.public_rt.id
+}
