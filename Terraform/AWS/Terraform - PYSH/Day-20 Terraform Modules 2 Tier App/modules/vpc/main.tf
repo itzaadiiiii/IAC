@@ -154,14 +154,19 @@ resource "aws_route_table_association" "private_rt_assoc_1a" {
 }
 
 # Create Route Table Association for Private Subnet 4b
-resource "aws_route_table_association" "private_rt_assoc_4b" {    
+resource "aws_route_table_association" "private_rt_assoc_4b" {
   subnet_id      = aws_subnet.private_subnet_2.id
   route_table_id = aws_route_table.private_rt.id
-} 
+}
 
 # Create Route Table Association for Private Subnet 5a
 resource "aws_route_table_association" "private_rt_assoc_5a" {
   subnet_id      = aws_subnet.private_subnet_3.id
   route_table_id = aws_route_table.private_rt.id
-} 
+}
 
+# Create Route Table Association for Private Subnet 6b
+resource "aws_route_table_association" "private_rt_assoc_6b" {
+  subnet_id      = aws_subnet.private_subnet_4.id
+  route_table_id = aws_route_table.private_rt.id
+}
