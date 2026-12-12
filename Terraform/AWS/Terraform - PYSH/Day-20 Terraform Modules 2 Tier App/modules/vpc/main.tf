@@ -120,3 +120,15 @@ resource "aws_route_table_association" "public_rt_assoc_2b" {
 resource "aws_eip" "nat_eip" {
   domain = true
 }
+
+# Create NAT Gateway
+resource "aws_nat_gateway" "nat_gw" {
+  allocation_id = aws_eip.nat_eip.id
+  subnet_id     = aws_subnet.public_subnet_1a.id
+
+  tags = {
+    Name = "${var.project_name}-nat-gateway"
+  }
+}
+
+#
