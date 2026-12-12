@@ -49,6 +49,30 @@ resource "aws_subnet" "public_subnet_2b" {
   }
 }
 
+# Create Route Table for Public Subnets
+resource "aws_route_table" "public_rt" {
+  vpc_id = aws_vpc.app_vpc.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.gw.id
+  }
+}
+
+#create Route Table Association for Public Subnet 1a
+resource "aws_route_table_association" "public_rt_assoc_1a" {
+  subnet_id      = aws_subnet.public_subnet_1a.id
+  route_table_id = aws_route_table.public_rt.id
+}
+
+
+# create Route Table Association for Public Subnet 2b
+resource "aws_route_table_association" "public_rt_assoc_2b" {
+  subnet_id      = aws_subnet.public_subnet_2b.id
+  route_table_id = aws_route_table.public_rt.id
+}
+
+
 # Create Private Subnet 1a
 resource "aws_subnet" "private_subnet_1" {
   vpc_id            = aws_vpc.app_vpc.id
@@ -92,30 +116,6 @@ resource "aws_subnet" "private_subnet_4" {
     Name = "${var.project_name}-private-subnet-6b"
   }
 }
-
-# Create Route Table for Public Subnets
-resource "aws_route_table" "public_rt" {
-  vpc_id = aws_vpc.app_vpc.id
-
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.gw.id
-  }
-}
-
-#create Route Table Association for Public Subnet 1a
-resource "aws_route_table_association" "public_rt_assoc_1a" {
-  subnet_id      = aws_subnet.public_subnet_1a.id
-  route_table_id = aws_route_table.public_rt.id
-}
-
-
-# create Route Table Association for Public Subnet 2b
-resource "aws_route_table_association" "public_rt_assoc_2b" {
-  subnet_id      = aws_subnet.public_subnet_2b.id
-  route_table_id = aws_route_table.public_rt.id
-}
-
 # Create NAT Gateway for Private Subnets
 resource "aws_eip" "nat_eip" {
   domain = true
@@ -170,3 +170,5 @@ resource "aws_route_table_association" "private_rt_assoc_6b" {
   subnet_id      = aws_subnet.private_subnet_4.id
   route_table_id = aws_route_table.private_rt.id
 }
+
+# 
