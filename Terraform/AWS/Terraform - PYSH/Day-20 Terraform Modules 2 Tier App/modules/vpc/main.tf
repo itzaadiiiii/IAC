@@ -146,3 +146,22 @@ resource "aws_route_table" "private_rt" {
     nat_gateway_id = aws_nat_gateway.nat_gw.id
   }
 }
+
+# Create Route Table Association for Private Subnet 1a
+resource "aws_route_table_association" "private_rt_assoc_1a" {
+  subnet_id      = aws_subnet.private_subnet_1.id
+  route_table_id = aws_route_table.private_rt.id
+}
+
+# Create Route Table Association for Private Subnet 4b
+resource "aws_route_table_association" "private_rt_assoc_4b" {    
+  subnet_id      = aws_subnet.private_subnet_2.id
+  route_table_id = aws_route_table.private_rt.id
+} 
+
+# Create Route Table Association for Private Subnet 5a
+resource "aws_route_table_association" "private_rt_assoc_5a" {
+  subnet_id      = aws_subnet.private_subnet_3.id
+  route_table_id = aws_route_table.private_rt.id
+} 
+
