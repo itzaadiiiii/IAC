@@ -1,25 +1,15 @@
-variable "private_subnet_ids" {
-  description = "List of private subnet IDs for the RDS instance"
-  type        = list(string)
-}
-
-
-variable "vpc_id" {
-  description = "VPC ID where the RDS instance will be deployed"
-  type        = string
-}
 
 variable "db_name" {
   description = "Name of the database"
   type        = string
 }
 
-variable "db_username" {
+variable "username" {
   description = "Username for the database"
   type        = string
 }
 
-variable "db_password" {
+variable "password" {
   description = "Password for the database"
   type        = string
   sensitive   = true
