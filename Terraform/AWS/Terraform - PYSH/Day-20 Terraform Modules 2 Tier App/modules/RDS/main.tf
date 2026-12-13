@@ -29,11 +29,11 @@ resource "aws_db_subnet_group" "rds_subnet_group" {
 
 # Create RDS Instance
 resource "aws_db_instance" "rds_instance" {
+  identifier             = var.db_name
   allocated_storage      = var.allocated_storage
   engine                 = var.engine
   engine_version         = var.engine_version
   instance_class         = var.instance_class
-  name                   = var.db_name
   username               = var.username
   password               = var.password
   parameter_group_name   = var.parameter_group_name
