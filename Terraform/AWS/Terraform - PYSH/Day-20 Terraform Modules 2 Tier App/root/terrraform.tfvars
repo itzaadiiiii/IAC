@@ -12,3 +12,13 @@ db_username                        = "admin"
 db_password                        = "aditya@123"
 certificate_domain_name            = "aadiitya.xyz"
 additional_certificate_domain_name = "www.aadiitya.xyz"
+
+
+allowed_cidr      = "0.0.0.0/0"
+db_name           = "mydatabase"
+username          = "admin"
+password          = "aditya@123"
+engine            = "mysql"
+engine_version    = "8.0"
+instance_class    = "db.t3.micro"
+allocated_storage = 20
