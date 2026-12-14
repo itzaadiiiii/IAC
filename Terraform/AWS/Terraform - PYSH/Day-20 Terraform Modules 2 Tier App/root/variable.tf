@@ -38,3 +38,54 @@ variable "password" {
   type        = string
   sensitive   = true
 }
+
+variable "engine" {
+  description = "Database engine (e.g., mysql, postgres)"
+  type        = string
+}
+
+variable "engine_version" {
+  description = "Version of the database engine"
+  type        = string
+}
+
+variable "instance_class" {
+  description = "Instance class for the RDS instance"
+  type        = string
+}
+
+variable "allocated_storage" {
+  description = "Allocated storage size in GB for the RDS instance"
+  type        = number
+}
+
+variable "parameter_group_name" {
+  description = "Name of the DB parameter group"
+  type        = string
+}
+
+variable "db_subnet_group_name" {
+  description = "Name of the DB subnet group"
+  type        = string
+}
+
+variable "db_subnet_group_description" {
+  description = "Description of the DB subnet group"
+  type        = string
+}
+
+variable "db_subnet_group_subnet_ids" {
+  description = "List of subnet IDs for the DB subnet group"
+  type        = list(string)
+}
+
+variable "db_security_group_name" {
+  description = "Name of the DB security group"
+  type        = string
+}
+
+variable "db_security_group_description" {
+  description = "Description of the DB security group"
+  type        = string
+}
+
