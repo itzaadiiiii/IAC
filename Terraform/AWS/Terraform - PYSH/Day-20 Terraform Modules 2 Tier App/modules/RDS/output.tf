@@ -122,3 +122,23 @@ output "rds_subnet_ids" {
   value       = aws_db_instance.this.db_subnet_group.subnet_ids
 }
 
+output "rds_vpc_id" {
+  description = "VPC ID of the RDS instance"
+  value       = aws_db_instance.this.db_subnet_group.vpc_id
+}
+
+output "rds_security_group_ids" {
+  description = "Security group IDs of the RDS instance"
+  value       = aws_db_instance.this.db_subnet_group.vpc_security_group_ids
+}
+
+output "rds_endpoint_address" {
+  description = "Endpoint address of the RDS instance"
+  value       = aws_db_instance.this.endpoint
+}
+
+output "rds_endpoint_port" {
+  description = "Endpoint port of the RDS instance"
+  value       = aws_db_instance.this.port
+}
+
