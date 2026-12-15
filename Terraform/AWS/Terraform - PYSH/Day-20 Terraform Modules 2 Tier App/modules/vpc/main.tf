@@ -116,26 +116,6 @@ resource "aws_subnet" "private_subnet_4" {
     Name = "${var.project_name}-private-subnet-6b"
   }
 }
-# Create NAT Gateway for Private Subnets
-resource "aws_eip" "nat_eip" {
-  domain = true
-
-  # Ensure the Internet Gateway exists before allocating the EIP
-  depends_on = [aws_internet_gateway.igw]
-}
-
-# Create NAT Gateway
-resource "aws_nat_gateway" "nat_gw" {
-  allocation_id = aws_eip.nat_eip.id
-  subnet_id     = aws_subnet.public_subnet_1a.id
-
-  tags = {
-    Name = "${var.project_name}-nat-gateway"
-  }
-  # AWS recommends an explicit dependency on the Internet Gateway
-  depends_on = [aws_internet_gateway.igw]
-}
-
 
 # Create Route Table for Private Subnets
 resource "aws_route_table" "private_rt" {
