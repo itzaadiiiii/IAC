@@ -16,6 +16,7 @@ resource "aws_instance" "main" {
   security_groups = [module.vpc.security_group_id]
   subnet_id       = module.vpc.public_subnet_1a_id
   ssh_key_name    = var.ssh_key_name
+
   tags = {
     Name = var.instance_name
   }
